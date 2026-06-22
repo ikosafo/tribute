@@ -350,6 +350,7 @@ a{ color:inherit; text-decoration:none; }
 .amounts button:hover,.amounts button.active{ border-color:var(--gold); background:rgba(201,168,106,.12); color:var(--gold-soft); }
 .field{ margin-bottom:16px; }
 .field label{ display:block; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-bottom:7px; }
+.field label .opt{ letter-spacing:.04em; text-transform:none; color:var(--muted); opacity:.7; font-size:.92em; }
 .donate__secure{ text-align:center; color:var(--muted); font-size:.78rem; margin-top:16px; }
 .donate__status{ margin-top:16px; text-align:center; font-size:.92rem; }
 .donate__status.ok{ color:#7ee0a8; }

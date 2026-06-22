@@ -29,6 +29,7 @@ code{background:var(--ink-3);padding:2px 7px;border-radius:4px;color:var(--gold-
 .login-form input{width:100%;background:var(--ink);border:1px solid var(--line);color:var(--ivory);
   padding:13px 14px;border-radius:6px;font-family:var(--sans);}
 .login-form input:focus{outline:none;border-color:var(--gold);}
+.login-form button{width:100%;justify-content:center;margin-top:14px;padding:14px 26px;}
 .login-hint{margin-top:22px;font-size:.78rem;color:var(--muted);}
 
 /* ---- layout ---- */
@@ -86,7 +87,13 @@ code{background:var(--ink-3);padding:2px 7px;border-radius:4px;color:var(--gold-
 .fld span{display:block;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
 .fld input,.fld textarea,.fld select{width:100%;background:var(--ink);border:1px solid var(--line);
   color:var(--ivory);padding:12px 14px;border-radius:7px;font-family:var(--sans);font-size:.95rem;}
-.fld textarea{resize:vertical;line-height:1.6;}
+.fld textarea{resize:vertical;line-height:1.75;min-height:150px;}
+.fld--full{margin-bottom:0;}
+/* Safety net: any textarea in admin stays themed & full width */
+textarea{font-family:var(--sans);}
+.card textarea{width:100%;background:var(--ink);border:1px solid var(--line);color:var(--ivory);
+  padding:15px 17px;border-radius:9px;font-size:.97rem;line-height:1.8;resize:vertical;min-height:150px;}
+.card textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,106,.12);}
 .fld input:focus,.fld textarea:focus,.fld select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,106,.1);}
 input[type=file]{color:var(--muted);}
 .preview img{max-width:160px;border-radius:8px;margin-top:10px;border:1px solid var(--line);}

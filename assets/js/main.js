@@ -92,12 +92,14 @@
   if (payBtn) {
     payBtn.addEventListener('click', function () {
       var amount = parseFloat((amountInput && amountInput.value) || '0');
+      var phone = (document.getElementById('donorPhone').value || '').trim();
       var email = (document.getElementById('donorEmail').value || '').trim();
       var name = (document.getElementById('donorName').value || '').trim();
       var note = (document.getElementById('donorMsg').value || '').trim();
 
       if (!amount || amount < 1) { setStatus('Please enter a valid amount.', 'err'); return; }
-      if (!email || email.indexOf('@') < 0) { setStatus('Please enter a valid email for your receipt.', 'err'); return; }
+      if (!phone || phone.replace(/\D/g, '').length < 7) { setStatus('Please enter a valid phone number.', 'err'); return; }
+      if (email && email.indexOf('@') < 0) { setStatus('That email address looks invalid.', 'err'); return; }
       if (!cfg.paystackKey || cfg.paystackKey.indexOf('pk_') !== 0) {
         setStatus('Payment is not configured yet. Please add a Paystack public key in the admin panel.', 'err');
         return;
@@ -107,16 +109,21 @@
         return;
       }
 
+      // Paystack requires a valid email — build one from the phone if none given.
+      // example.com is an RFC-reserved domain Paystack accepts and that never delivers real mail.
+      var payEmail = email || ('donor' + phone.replace(/\D/g, '') + '@example.com');
+
       setStatus('Opening secure payment…', '');
 
       var handler = PaystackPop.setup({
         key: cfg.paystackKey,
-        email: email,
+        email: payEmail,
         amount: Math.round(amount * 100), // kobo / pesewas
         currency: cfg.currency || 'GHS',
         metadata: {
           custom_fields: [
             { display_name: 'Donor Name', variable_name: 'donor_name', value: name },
+            { display_name: 'Phone', variable_name: 'phone', value: phone },
             { display_name: 'Message', variable_name: 'message', value: note }
           ]
         },
@@ -128,7 +135,7 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               reference: response.reference,
-              name: name, email: email, message: note
+              name: name, email: email, phone: phone, message: note
             })
           })
             .then(function (r) { return r.json(); })

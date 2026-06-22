@@ -4,11 +4,11 @@ require_login();
 
 // ---- CSV export ----
 if (isset($_GET['export'])) {
-    $rows = $pdo->query("SELECT name,email,amount,currency,reference,message,status,created_at FROM donations ORDER BY created_at DESC")->fetchAll();
+    $rows = $pdo->query("SELECT name,email,phone,amount,currency,reference,message,status,created_at FROM donations ORDER BY created_at DESC")->fetchAll();
     header('Content-Type: text/csv');
     header('Content-Disposition: attachment; filename="donations.csv"');
     $out = fopen('php://output', 'w');
-    fputcsv($out, ['Name','Email','Amount','Currency','Reference','Message','Status','Date']);
+    fputcsv($out, ['Name','Email','Phone','Amount','Currency','Reference','Message','Status','Date']);
     foreach ($rows as $r) fputcsv($out, $r);
     fclose($out);
     exit;
@@ -36,11 +36,12 @@ $donations   = $pdo->query("SELECT * FROM donations ORDER BY created_at DESC")->
   </div>
   <?php if ($donations): ?>
   <table class="table">
-    <thead><tr><th>Donor</th><th>Amount</th><th>Message</th><th>Reference</th><th>Date</th></tr></thead>
+    <thead><tr><th>Donor</th><th>Phone</th><th>Amount</th><th>Message</th><th>Reference</th><th>Date</th></tr></thead>
     <tbody>
       <?php foreach ($donations as $d): ?>
       <tr>
         <td><?= e($d['name'] ?: 'Anonymous') ?><br><span class="dim"><?= e($d['email']) ?></span></td>
+        <td><?= e($d['phone'] ?: '—') ?></td>
         <td class="amount"><?= money($d['amount'], $d['currency']) ?></td>
         <td><?= e($d['message'] ?: '—') ?></td>
         <td class="dim mono"><?= e($d['reference']) ?></td>

@@ -55,7 +55,7 @@ $selfUrl  = rtrim($selfUrl, '/') . '/';
 
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
-  <a href="#top" class="nav__brand">In&nbsp;Memoriam</a>
+  <a href="#top" class="nav__brand">Forever&nbsp;in Our Hearts</a>
   <nav class="nav__links">
     <a href="#story">Life</a>
     <a href="#journey">Journey</a>
@@ -301,8 +301,12 @@ $selfUrl  = rtrim($selfUrl, '/') . '/';
           <input type="text" id="donorName" placeholder="Your name">
         </div>
         <div class="field">
-          <label>Email (for your receipt)</label>
-          <input type="email" id="donorEmail" placeholder="you@example.com" required>
+          <label>Telephone</label>
+          <input type="tel" id="donorPhone" placeholder="e.g. 024 000 0000" required>
+        </div>
+        <div class="field">
+          <label>Email <span class="opt">(optional — for your receipt)</span></label>
+          <input type="email" id="donorEmail" placeholder="you@example.com">
         </div>
         <div class="field">
           <label>Message (optional)</label>

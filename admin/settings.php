@@ -92,7 +92,7 @@ function v($s, $k){ return e($s[$k] ?? ''); }
   <div class="card">
     <h2>Obituary / Life Story</h2>
     <p class="dim">Separate paragraphs with a blank line.</p>
-    <textarea name="obituary" rows="10"><?= v($s,'obituary') ?></textarea>
+    <label class="fld fld--full"><textarea name="obituary" rows="12"><?= v($s,'obituary') ?></textarea></label>
   </div>
 
   <div class="card">

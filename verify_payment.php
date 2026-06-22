@@ -23,6 +23,7 @@ if (!is_array($input)) $input = $_POST;
 $reference = trim($input['reference'] ?? '');
 $name      = trim($input['name'] ?? '');
 $email     = trim($input['email'] ?? '');
+$phone     = trim($input['phone'] ?? '');
 $note      = trim($input['message'] ?? '');
 
 if ($reference === '') {
@@ -89,12 +90,13 @@ $payEmail = $tx['customer']['email'] ?? $email;
 
 // Record it
 $ins = $pdo->prepare(
-    'INSERT INTO donations (name, email, amount, currency, reference, message, status)
-     VALUES (?, ?, ?, ?, ?, ?, ?)'
+    'INSERT INTO donations (name, email, phone, amount, currency, reference, message, status)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
 );
 $ins->execute([
     mb_substr($name, 0, 150),
     mb_substr($payEmail, 0, 190),
+    mb_substr($phone, 0, 40),
     $amount,
     $currency,
     $reference,
