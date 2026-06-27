@@ -212,8 +212,12 @@ a{ color:inherit; text-decoration:none; }
   font-family:var(--serif); font-size:1.4rem; line-height:1.75;
   color:var(--ivory); margin-bottom:1.4em; text-align:center; opacity:.92;
 }
+.story__body p:first-child{
+  text-align:left;
+}
 .story__body p:first-child::first-letter{
-  font-size:3.6rem; float:left; line-height:.8; padding:0;
+  font-size:3.6rem; float:left; line-height:.8;
+  padding:.02em .1em 0 0;       /* small, controlled gap instead of a huge one */
   color:var(--gold); font-weight:500;
 }
 .story__meta{
