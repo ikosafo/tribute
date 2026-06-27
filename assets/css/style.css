@@ -213,7 +213,7 @@ a{ color:inherit; text-decoration:none; }
   color:var(--ivory); margin-bottom:1.4em; text-align:center; opacity:.92;
 }
 .story__body p:first-child::first-letter{
-  font-size:3.6rem; float:left; line-height:.8; padding:6px 14px 0 0;
+  font-size:3.6rem; float:left; line-height:.8; padding:0;
   color:var(--gold); font-weight:500;
 }
 .story__meta{

@@ -106,6 +106,50 @@ $selfUrl  = rtrim($selfUrl, '/') . '/';
   <a href="#story" class="hero__scroll" aria-label="Scroll down"><span></span></a>
 </section>
 
+
+
+
+<!-- ============ SERVICE DETAILS ============ -->
+<section class="section service" id="service">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <span class="eyebrow">You Are Invited</span>
+      <h2 class="section__title">Funeral Service</h2>
+    </div>
+    <div class="service__card reveal">
+      <div class="service__row">
+        <div class="service__cell">
+          <span class="service__icon">✦</span>
+          <span class="k">Date</span>
+          <span class="v"><?= e(pretty_date($s['service_date'] ?? '')) ?></span>
+        </div>
+        <div class="service__cell">
+          <span class="service__icon">✦</span>
+          <span class="k">Time</span>
+          <span class="v"><?= e($s['service_time'] ?? '') ?></span>
+        </div>
+        <div class="service__cell">
+          <span class="service__icon">✦</span>
+          <span class="k">Venue</span>
+          <span class="v"><?= e($s['service_venue'] ?? '') ?></span>
+        </div>
+        <div class="service__cell">
+          <span class="service__icon">✦</span>
+          <span class="k">Address</span>
+          <span class="v"><?= e($s['service_address'] ?? '') ?></span>
+        </div>
+      </div>
+      <?php if (!empty($s['burial_note'])): ?>
+        <p class="service__note"><?= e($s['burial_note']) ?></p>
+      <?php endif; ?>
+      <?php if (!empty($s['service_map'])): ?>
+        <a class="btn btn--ghost" href="<?= e($s['service_map']) ?>" target="_blank" rel="noopener">Open in Maps</a>
+      <?php endif; ?>
+    </div>
+  </div>
+</section>
+
+
 <!-- ============ OBITUARY ============ -->
 <section class="section story" id="story">
   <div class="wrap">
@@ -169,45 +213,6 @@ $selfUrl  = rtrim($selfUrl, '/') . '/';
 </section>
 <?php endif; ?>
 
-<!-- ============ SERVICE DETAILS ============ -->
-<section class="section service" id="service">
-  <div class="wrap">
-    <div class="section__head reveal">
-      <span class="eyebrow">You Are Invited</span>
-      <h2 class="section__title">Funeral Service</h2>
-    </div>
-    <div class="service__card reveal">
-      <div class="service__row">
-        <div class="service__cell">
-          <span class="service__icon">✦</span>
-          <span class="k">Date</span>
-          <span class="v"><?= e(pretty_date($s['service_date'] ?? '')) ?></span>
-        </div>
-        <div class="service__cell">
-          <span class="service__icon">✦</span>
-          <span class="k">Time</span>
-          <span class="v"><?= e($s['service_time'] ?? '') ?></span>
-        </div>
-        <div class="service__cell">
-          <span class="service__icon">✦</span>
-          <span class="k">Venue</span>
-          <span class="v"><?= e($s['service_venue'] ?? '') ?></span>
-        </div>
-        <div class="service__cell">
-          <span class="service__icon">✦</span>
-          <span class="k">Address</span>
-          <span class="v"><?= e($s['service_address'] ?? '') ?></span>
-        </div>
-      </div>
-      <?php if (!empty($s['burial_note'])): ?>
-        <p class="service__note"><?= e($s['burial_note']) ?></p>
-      <?php endif; ?>
-      <?php if (!empty($s['service_map'])): ?>
-        <a class="btn btn--ghost" href="<?= e($s['service_map']) ?>" target="_blank" rel="noopener">Open in Maps</a>
-      <?php endif; ?>
-    </div>
-  </div>
-</section>
 
 <!-- ============ TRIBUTES ============ -->
 <section class="section tributes" id="tributes">
@@ -266,10 +271,10 @@ $selfUrl  = rtrim($selfUrl, '/') . '/';
         <div class="progress">
           <div class="progress__bar"><span style="width: <?= $pct ?>%"></span></div>
           <div class="progress__meta">
-            <strong><?= money($totalRaised, $currency) ?></strong>
-            <span>raised of <?= money($goal, $currency) ?> goal</span>
+            <!-- <strong><?= money($totalRaised, $currency) ?></strong> -->
+            <span><!-- raised of --> <?= money($goal, $currency) ?> goal</span>
           </div>
-          <div class="progress__donors"><?= $donorCount ?> kind <?= $donorCount === 1 ? 'soul has' : 'souls have' ?> given</div>
+          <!-- <div class="progress__donors"><?= $donorCount ?> kind <?= $donorCount === 1 ? 'soul has' : 'souls have' ?> given</div> -->
         </div>
         <?php endif; ?>
 
