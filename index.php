@@ -154,7 +154,7 @@ $selfUrl  = rtrim($selfUrl, '/') . '/';
 <section class="section story" id="story">
   <div class="wrap">
     <div class="section__head reveal">
-      <span class="eyebrow">Her Story</span>
+      <span class="eyebrow">His Story</span>
       <h2 class="section__title">A Life Well Lived</h2>
     </div>
     <div class="story__body reveal">
