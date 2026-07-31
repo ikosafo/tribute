@@ -234,7 +234,7 @@ $selfUrl  = rtrim($selfUrl, '/') . '/';
           <input type="text" name="name" placeholder="Your name" required maxlength="150">
           <input type="text" name="relation" placeholder="Relationship (e.g. Friend)" maxlength="150">
         </div>
-        <textarea name="message" placeholder="Your message…" required rows="4" maxlength="6000"></textarea>
+        <textarea name="message" placeholder="Your message…" required rows="4" maxlength="60000"></textarea>
         <button type="submit" class="btn btn--gold">Submit Tribute</button>
       </form>
       <?php if (isset($_GET['tribute']) && $_GET['tribute'] === 'ok'): ?>
