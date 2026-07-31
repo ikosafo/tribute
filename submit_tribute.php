@@ -22,7 +22,7 @@ if ($name !== '' && $message !== '') {
     $stmt->execute([
         mb_substr($name, 0, 150),
         mb_substr($relation, 0, 150),
-        mb_substr($message, 0, 1500),
+        mb_substr($message, 0, 60000),
     ]);
 }
 
