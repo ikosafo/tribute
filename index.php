@@ -7,22 +7,15 @@ $fullName   = $s['full_name']   ?? 'In Loving Memory';
 $birth      = $s['birth_date']  ?? '';
 $death      = $s['death_date']  ?? '';
 $portrait   = !empty($s['portrait']) ? $s['portrait'] : '';
-$currency   = $s['currency']    ?? 'GHS';
 
 // Timeline
 $timeline = $pdo->query('SELECT * FROM timeline ORDER BY sort_order ASC, year ASC')->fetchAll();
 // Gallery
 $gallery  = $pdo->query('SELECT * FROM gallery ORDER BY sort_order ASC, id DESC')->fetchAll();
-// Approved tributes
+// Approved tributes (no limit — all approved tributes are shown)
 $tributes = $pdo->query('SELECT * FROM tributes WHERE approved = 1 ORDER BY created_at DESC')->fetchAll();
 
-// Donation totals
-$totalRaised = (float)$pdo->query("SELECT COALESCE(SUM(amount),0) FROM donations WHERE status='success'")->fetchColumn();
-$goal        = (float)($s['donation_goal'] ?? 0);
-$pct         = $goal > 0 ? min(100, round($totalRaised / $goal * 100)) : 0;
-$donorCount  = (int)$pdo->query("SELECT COUNT(*) FROM donations WHERE status='success'")->fetchColumn();
-
-// Current public URL (for QR)
+// Current public URL
 $scheme   = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
 $selfUrl  = !empty($s['site_url']) ? $s['site_url'] : $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . dirname($_SERVER['SCRIPT_NAME'] ?? '/');
 $selfUrl  = rtrim($selfUrl, '/') . '/';
@@ -41,10 +34,6 @@ $selfUrl  = rtrim($selfUrl, '/') . '/';
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="assets/css/style.css">
-<!-- Paystack inline -->
-<script src="https://js.paystack.co/v1/inline.js"></script>
-<!-- QR code generator -->
-<script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs/qrcode.min.js"></script>
 </head>
 <body>
 
@@ -101,7 +90,7 @@ $selfUrl  = rtrim($selfUrl, '/') . '/';
       <p class="hero__epitaph">“<?= e($s['epitaph']) ?>”</p>
     <?php endif; ?>
 
-    <a href="#donate" class="btn btn--gold hero__btn">Light a Candle &amp; Give</a>
+    <a href="#donate" class="btn btn--gold hero__btn">Light a Candle</a>
   </div>
   <a href="#story" class="hero__scroll" aria-label="Scroll down"><span></span></a>
 </section>
@@ -245,7 +234,7 @@ $selfUrl  = rtrim($selfUrl, '/') . '/';
           <input type="text" name="name" placeholder="Your name" required maxlength="150">
           <input type="text" name="relation" placeholder="Relationship (e.g. Friend)" maxlength="150">
         </div>
-        <textarea name="message" placeholder="Your message…" required rows="4" maxlength="1500"></textarea>
+        <textarea name="message" placeholder="Your message…" required rows="4" maxlength="6000"></textarea>
         <button type="submit" class="btn btn--gold">Submit Tribute</button>
       </form>
       <?php if (isset($_GET['tribute']) && $_GET['tribute'] === 'ok'): ?>
@@ -255,72 +244,16 @@ $selfUrl  = rtrim($selfUrl, '/') . '/';
   </div>
 </section>
 
-<!-- ============ DONATION ============ -->
+<!-- ============ SUPPORT ============ -->
 <section class="section donate" id="donate">
   <div class="wrap">
     <div class="section__head reveal">
-      <span class="eyebrow">A Gift of Kindness</span>
+      <span class="eyebrow">A Gift of Love</span>
       <h2 class="section__title"><?= e($s['donation_title'] ?? 'Support the Family') ?></h2>
     </div>
 
-    <div class="donate__grid">
-      <div class="donate__intro reveal">
-        <p><?= e($s['donation_text'] ?? '') ?></p>
-
-        <?php if ($goal > 0): ?>
-        <div class="progress">
-          <div class="progress__bar"><span style="width: <?= $pct ?>%"></span></div>
-          <div class="progress__meta">
-            <!-- <strong><?= money($totalRaised, $currency) ?></strong> -->
-            <span><!-- raised of --> <?= money($goal, $currency) ?> goal</span>
-          </div>
-          <!-- <div class="progress__donors"><?= $donorCount ?> kind <?= $donorCount === 1 ? 'soul has' : 'souls have' ?> given</div> -->
-        </div>
-        <?php endif; ?>
-
-        <!-- QR -->
-        <div class="qr">
-          <div class="qr__code" id="qrcode"></div>
-          <div class="qr__text">
-            <strong>Scan to view &amp; give</strong>
-            <span>Point your phone camera here to open this memorial and contribute.</span>
-            <button class="btn btn--ghost btn--sm" id="downloadQr" type="button">Download QR</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="donate__card reveal">
-        <h3>Make a Contribution</h3>
-        <div class="amounts" id="amountChips">
-          <button type="button" data-amt="50">50</button>
-          <button type="button" data-amt="100">100</button>
-          <button type="button" data-amt="200">200</button>
-          <button type="button" data-amt="500">500</button>
-        </div>
-        <div class="field">
-          <label>Amount (<?= e($currency) ?>)</label>
-          <input type="number" id="amount" min="1" step="1" placeholder="Enter amount">
-        </div>
-        <div class="field">
-          <label>Full name</label>
-          <input type="text" id="donorName" placeholder="Your name">
-        </div>
-        <div class="field">
-          <label>Telephone</label>
-          <input type="tel" id="donorPhone" placeholder="e.g. 024 000 0000" required>
-        </div>
-        <div class="field">
-          <label>Email <span class="opt">(optional — for your receipt)</span></label>
-          <input type="email" id="donorEmail" placeholder="you@example.com">
-        </div>
-        <div class="field">
-          <label>Message (optional)</label>
-          <input type="text" id="donorMsg" placeholder="A few words…" maxlength="200">
-        </div>
-        <button class="btn btn--gold btn--block" id="payBtn" type="button">Give with Paystack</button>
-        <p class="donate__secure">🔒 Secured by Paystack · Cards, Mobile Money &amp; Bank</p>
-        <div class="donate__status" id="payStatus" role="status"></div>
-      </div>
+    <div class="donate__intro reveal" style="max-width:720px;margin:0 auto;text-align:center;">
+      <p><?= nl2br(e($s['donation_text'] ?? "Your prayers, your presence, and your kind words carry us through this time. There is no greater gift than the comfort of loved ones standing with us in grief.\n\nThank you for holding our family in your thoughts and prayers.")) ?></p>
     </div>
   </div>
 </section>
@@ -352,10 +285,8 @@ $selfUrl  = rtrim($selfUrl, '/') . '/';
 <script>
   // Config passed to JS
   window.TRIBUTE = {
-    paystackKey: <?= json_encode($s['paystack_public'] ?? '') ?>,
-    currency:    <?= json_encode($currency) ?>,
-    siteUrl:     <?= json_encode($selfUrl) ?>,
-    name:        <?= json_encode($fullName) ?>
+    siteUrl: <?= json_encode($selfUrl) ?>,
+    name:    <?= json_encode($fullName) ?>
   };
 </script>
 <script src="assets/js/main.js"></script>
